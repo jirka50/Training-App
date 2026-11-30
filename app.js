@@ -1813,7 +1813,9 @@ const actions={
  rmitem:(v,el)=>{const b=S.plan.blocks[+el.dataset.b];if(b&&b.items.length>1){b.items.splice(+el.dataset.s,1);savePlan();render(true)}},
  addblk:()=>{const c=ctx();S.plan.blocks.forEach(b=>b.items.forEach(i=>c.used.add(i)));const a=best(pools.gameAny(c).filter(x=>!c.used.has(x.id)),c);if(!a)return toast('Žádná další vhodná hra.');const endI=S.plan.blocks.findIndex(b=>b.type==='end');S.plan.blocks.splice(endI<0?S.plan.blocks.length:endI,0,{id:uid(),type:'game',min:a.min,items:[a.id]});savePlan();render(true)},
  adddrink:()=>{const B=S.plan.blocks;const i=Math.max(1,Math.floor(B.length/2));B.splice(i,0,{id:uid(),type:'drink',min:3,items:['r04']});savePlan();render(true)},
- regroup:()=>{const p=S.plan,ts=selTeams(),gp=groupPlan();p.teams=ts;p.team=ts[0];p.present=presentKeys();p.coaches=coachNames();p.gco=gp.gco;p.gman=!!gCfg();p.groups=makeGroups(p.present,gp.G,S.draft.mix!==false);fitBlocks();S.sel=null;savePlan();render(true)},
+ regroup:()=>{const p=S.plan,ts=selTeams(),gp=groupPlan(),old=new Set(planTeams(p)),had=Array.isArray(p.present),prev=new Set((p.present||[]).map(k=>normKey(k,p)));
+  /* docházka: u týmů, které už v plánu byly, zůstanou jen označené děti; nově přidaný tým bere docházku z plánování */
+  p.present=ts.flatMap(tid=>had&&old.has(tid)?plOf(tid).map(x=>K(tid,x.num)).filter(k=>prev.has(k)):presentOf(tid).map(n=>K(tid,n)));p.teams=ts;p.team=ts[0];p.coaches=coachNames();p.gco=gp.gco;p.gman=!!gCfg();p.groups=makeGroups(p.present,gp.G,S.draft.mix!==false);fitBlocks();S.sel=null;savePlan();render(true)},
  pick:v=>{S.sel=S.sel===v?null:v;render(true)},
  moveto:v=>{const g=S.plan.groups;g.forEach(x=>{const i=x.indexOf(S.sel);if(i>=0)x.splice(i,1)});g[+v].push(S.sel);S.sel=null;savePlan();render(true)},
  save:async()=>{const pv=S.plans[S.plan.id];try{await savePlanToHistory(false,!pv||isPlanned(pv)?'plan':'done');if(S.draft.name||S.draft.week){S.draft.name='';S.draft.week=0;saveDraft()}}catch(e){}},
