@@ -188,6 +188,8 @@ textarea{min-height:84px;resize:vertical}
 .kids{display:flex;flex-wrap:wrap;gap:6px}
 .sumline{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .total{font:700 20px var(--f-disp);font-variant-numeric:tabular-nums}
+.total:has(.pmin){white-space:nowrap}
+.total .pmin{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:0 4px;min-height:32px;cursor:pointer;width:auto;display:inline-block;margin:0;vertical-align:baseline}
 .total.bad{color:var(--warn)}
 /* timeline */
 .tl{display:grid;gap:0}
@@ -1815,7 +1817,7 @@ function vPlanOut(){
   return `<div class="blk ${ed?'ed':''}"><div class="clock">${start}′<small>${BT[b.type]||b.type}</small><span class="bmin">${b.min} min${b.mode==='st'?' · stanoviště':cm&&G>1?' · všichni':''}</span></div><div class="bbody">${ed?seg:''}${body}${ed?ctr:''}</div>${canPlan()?`<button class="ib bedit" data-a="bedit" data-v="${esc(bk)}" aria-expanded="${ed}" aria-label="${ed?'Hotovo':'Upravit blok'}">${ed?'✓':'⋯'}</button>`:''}</div>`
  }).join('');
  let h=`<section class="card" id="planCard">
-  <div class="sumline"><h2 style="flex:1 1 100%">${esc(planTitle(p))}</h2><span class="total ${total!==p.minutes?'bad':''}">${p.age?p.age+' · ':''}${total} / ${p.minutes} min</span></div>
+  <div class="sumline"><h2 style="flex:1 1 100%">${esc(planTitle(p))}</h2><span class="total ${total!==p.minutes?'bad':''}">${p.age?p.age+' · ':''}${total} / ${canPlan()?`<select class="pmin" data-c="pmin" aria-label="Délka tréninku v minutách">${[...new Set([30,45,60,75,90,105,120,p.minutes])].sort((a,b)=>a-b).map(m=>`<option value="${m}" ${m===p.minutes?'selected':''}>${m}</option>`).join('')}</select>`:p.minutes} min</span></div>
   <p class="small muted">${fmtDate(p.date)} · ${planTeams(p).length>1?planTeams(p).map(t=>esc(tName(t))).join(' + ')+' · ':''}${p.present.length} dětí · ${p.coaches.length} ${p.coaches.length===1?'trenér':p.coaches.length<5?'trenéři':'trenérů'} · ${p.venue==='hala'?'hala':'venku'} · ${p.focus.map(f=>CATS[f]).join(', ')}</p>
   <div class="tl">${blocks}</div>
   ${!canPlan()?`<p class="small muted">Plán tréninku mění jen ${planners().length?esc(planners().join(', ')):'správce'}. Ty můžeš upravit docházku a trénink spustit.</p>`:''}<div class="row" ${canPlan()?'':'hidden'}><button class="btn ghost sm" data-a="addblk">+ Přidat hru</button><button class="btn ghost sm" data-a="adddrink">+ Pauza na pití</button><select class="btype" data-c="addbtype" aria-label="Přidat blok"><option value="">+ Přidat jiný blok…</option>${Object.entries(BT).filter(([k])=>k!=='drink').map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
@@ -2260,6 +2262,10 @@ document.addEventListener('change',async e=>{const el=e.target,c=el.dataset.c;if
  else if(c==='mksk'){S.mk=el.value;openMk()}
  else if(c==='btype'){setBlockType(+el.dataset.b,el.value)}
  else if(c==='addbtype'){if(el.value)addBlock(el.value);el.value=''}
+ else if(c==='pmin'&&S.plan&&canPlan()){const p=S.plan,nw=+el.value,old=p.blocks.reduce((a,b)=>a+b.min,0);if(!(nw>0))return;
+  /* délka tréninku: bloky se poměrně přepočítají, zbytek dorovná nejdelší blok */
+  if(old>0){p.blocks.forEach(b=>b.min=Math.max(1,Math.round(b.min*nw/old)));const d=nw-p.blocks.reduce((a,b)=>a+b.min,0);if(d){const big=p.blocks.reduce((m,b)=>b.min>m.min?b:m,p.blocks[0]);big.min=Math.max(1,big.min+d)}}
+  p.minutes=nw;S.draft.minutes=nw;saveDraft();savePlan();if(S.plans[p.id])savePlanToHistory(true).catch(()=>{});render(true)}
  else if(c==='voice'){S.pref.voice=el.checked;savePref();if(el.checked)say('Hlášení zapnuto.')}
  else if(c==='whistle'){S.pref.whistle=el.checked;savePref();if(el.checked)whistle()}
  else if(c==='vname'){S.pref.vname=el.value;savePref();say('Ahoj děti, jdeme na to!',true)}
