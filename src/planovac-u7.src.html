@@ -431,7 +431,7 @@ const A=[
  kid:'„Laser tě nesmí chytit! Uteč, podlez nebo přeskoč!“'},
 {id:'g59',k:'game',n:'Mini zápas v tělocvičně',c:'odpal',t:['mety','chytani','hra'],e:3,min:15,kids:8,match:1,hala:1,
  gear:['Mety', 'Pálky', 'Měkké míčky', 'Tee (stojánek)', 'Helmy', 'Kužely'],gn:'4 mety ve čtverci asi 8 × 8 m, plastová nebo pěnová pálka, měkké míčky, tee, helmy pro pálkaře a běžce, kužely pro čekající pálkaře a střídající polaře',dev:'odpal ve hře, běh po metách, postup o metu, chytání a vracení míčku, střídání a pořadí pálkařů, pravidla zápasu',
- d:'Zjednodušený zápas v hale. Dva týmy: jeden pálí, druhý je v poli. V poli je vždy 5 polařů: nadhazovač, první, druhá a třetí meta a spojka. Když má tým víc dětí, polaři se střídají: čekající stojí u kuželu a na pokyn trenéra vystřídají polaře na hřišti. Pálkaři jdou podle pořadí v lineupu a odpalují z tee nebo z nadhozu trenéra. Po každém odpalu se postupuje vždy o jednu metu: pálkař doběhne na první metu a běžci, kteří už na metách jsou, postoupí každý o jednu metu dál. Kdo doběhne domů, přinese bod. Polaři míček seberou a vrátí ho nadhazovači. Auty se nehrají. Když odpálí všichni z lineupu, týmy se vymění a běžci, kteří zůstali na metách, odejdou.',
+ d:'Zjednodušený zápas v hale. Dva týmy: jeden pálí, druhý je v poli. V poli je vždy 5 polařů: nadhazovač, první, druhá a třetí meta a spojka. Když má tým víc dětí, polaři se střídají: čekající stojí u kuželu a na pokyn trenéra vystřídají polaře na hřišti. Pálkaři jdou podle pořadí v lineupu a odpalují z tee nebo z nadhozu trenéra. Po každém odpalu se postupuje vždy o jednu metu: pálkař doběhne na první metu a běžci, kteří už na metách jsou, postoupí každý o jednu metu dál. Kdo doběhne domů, přinese bod. Polař, který míček chytí nebo sebere, ho vždy hraje na první metu. Auty se nehrají. Když odpálí všichni z lineupu, týmy se vymění a běžci, kteří zůstali na metách, odejdou.',
  va:'Tři týmy: jeden pálí, druhý je v poli a třetí mezitím s trenérem dělá jinou aktivitu, třeba Tee do sítě nebo Chytání do kbelíku. Po odpalu celého lineupu se týmy posunou: pálkaři jdou do pole, polaři na aktivitu a tým z aktivity pálí. Pro šikovnější: když polaři dostanou míček na první metu dřív, než tam pálkař doběhne, získá bod obrana, pálkař ale na metě zůstává.',
  kid:'„Odpal a běž na jednu metu! Kdo je na metě, posune se o jednu dál.“'},
 {id:'g17',k:'game',n:'Trenér říká',c:'hra',e:1,min:5,kids:2,
@@ -960,10 +960,10 @@ g58:{d:9,s:[['txt',84,60,'lavička']],cap:[[0,'Trenéři nesou napnuté lano př
  KP([[0,55,40],[.3,58,40],[.4,48,40],[.55,60,30],[.8,62,40],[1,55,40]]),
  KP([[0,70,22],[.4,74,22],[.48,64,22],[.62,70,36],[.82,74,26],[1,70,22]]),
  KP([[0,42,44],[.22,42,44],[.26,40,44],[.34,70,56],[.4,76,56],[.95,76,56],[1,42,44]],{t:'k2'})]},
-g59:{d:7,s:[['diamond'],['cone',88,58],['cone',12,58]],cap:[[0,'Pálkař odpálí…'],[.25,'…doběhne na první metu'],[.25,'Každý běžec postoupí o jednu metu'],[.6,'Polaři vrátí míček nadhazovači']],a:[
+g59:{d:7,s:[['diamond'],['cone',88,58],['cone',12,58]],cap:[[0,'Pálkař odpálí…'],[.25,'…doběhne na první metu'],[.25,'Každý běžec postoupí o jednu metu'],[.6,'Polař hraje míček na první metu']],a:[
  {t:'c',p:pth([[0,58,60]])},KP([[0,50,38]]),KP([[0,76,30]]),KP([[0,54,10]]),KP([[0,24,30]]),KP([[0,38,22]]),
  KP([[0,48,57],[.12,48,57],[.45,71,35],[1,71,35]],{t:'k2'}),KP([[0,72,36],[.15,72,36],[.45,51,13],[1,51,13]],{t:'k2'}),KP([[0,86,58]],{t:'k2'}),
- BALL([[.08,.3,50,54,36,24,9],[.55,.75,38,23,50,37,4]],{show:[.08,1]})]},
+ BALL([[.08,.3,50,54,36,24,9],[.55,.75,38,23,75,30,5]],{show:[.08,1]})]},
 g17:{d:6,s:[['txt',50,8,'Trenér říká…']],cap:[[0,'„Trenér říká: běž na místě!“ – všichni běží'],[.5,'„Švihni!“ – bez Trenér říká se nehýbáme']],a:[
  {t:'c',p:pth([[0,50,16]])},...[20,35,50,65,80].map((x,i)=>K_(t=>[x,40+(t<.5?Math.sin(t*TAU*8+i)*1.5:0),0]))]},
 g18:{d:7,s:[['diamond']],cap:[[0,'Vláček obíhá mety, pak mini zápas']],a:[0,1,2,3,4].map(i=>KP(around(i*.04,.8+i*.04)))},
